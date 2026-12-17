@@ -1,0 +1,287 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+2 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Oblique /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /ExtGState /BM /Multiply >>
+endobj
+5 0 obj
+<< /Type /Pages /Kids [6 0 R 7 0 R 8 0 R 9 0 R 10 0 R 11 0 R] /Count 6 >>
+endobj
+6 0 obj
+<< /Type /Page /Parent 5 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 14 0 R /Annots [15 0 R 16 0 R 17 0 R 18 0 R 19 0 R 20 0 R] >>
+endobj
+7 0 obj
+<< /Type /Page /Parent 5 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 21 0 R >>
+endobj
+8 0 obj
+<< /Type /Page /Parent 5 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 22 0 R >>
+endobj
+9 0 obj
+<< /Type /Page /Parent 5 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 23 0 R /Annots [24 0 R] >>
+endobj
+10 0 obj
+<< /Type /Page /Parent 5 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 25 0 R /Annots [26 0 R] >>
+endobj
+11 0 obj
+<< /Type /Page /Parent 5 0 R /MediaBox [0 0 792 432] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 27 0 R >>
+endobj
+12 0 obj
+<< /Type /XObject /Subtype /Form /BBox [0 0 160.74 13] /Resources << /ExtGState << /Multiply 4 0 R >> >> /Length 46 >>
+stream
+/Multiply gs 1 0.84 0 rg 0 0 160.74 13.00 re f
+endstream
+endobj
+13 0 obj
+<< /Type /XObject /Subtype /Form /BBox [0 0 20 20] /Resources <<  >> /Length 102 >>
+stream
+1 0.84 0 rg 0.55 0.42 0 RG 1 w 0.5 0.5 19 19 re B 4 14.5 m 16 14.5 l 4 10 m 16 10 l 4 5.5 m 12 5.5 l S
+endstream
+endobj
+14 0 obj
+<< /Length 1632 >>
+stream
+BT /F2 30 Tf 72.00 686.00 Td (A Short Guide) Tj ET
+BT /F3 12.0 Tf 72.00 655.00 Td (to the viewer you are reading this in) Tj ET
+0.75 G 0.5 w 72.00 639.00 m 540.00 639.00 l S
+BT /F1 12.0 Tf 72.00 618.00 Td (This document is the sample that the PDF Demo app opens when it starts. It is six) Tj ET
+BT /F1 12.0 Tf 72.00 601.00 Td (pages long, and each page says something about the viewer and gives you something) Tj ET
+BT /F1 12.0 Tf 72.00 584.00 Td (to try. Nothing in it comes from anywhere else: a script in the repository writes it.) Tj ET
+BT /F1 12.0 Tf 72.00 559.00 Td (The viewer is a Day piece. Its pages are drawn by Hayro, a PDF renderer written in) Tj ET
+BT /F1 12.0 Tf 72.00 542.00 Td (Rust, so a document looks the same on every platform Day runs on, and scrolling,) Tj ET
+BT /F1 12.0 Tf 72.00 525.00 Td (zooming, selecting and searching work the same way on each of them.) Tj ET
+BT /F2 13 Tf 72.00 495.00 Td (In this guide) Tj ET
+BT /F1 12.0 Tf 84.00 474.00 Td (Reading, page 2) Tj ET
+BT /F1 12.0 Tf 84.00 457.00 Td (Finding text, page 3) Tj ET
+BT /F1 12.0 Tf 84.00 440.00 Td (Highlights, page 4) Tj ET
+BT /F1 12.0 Tf 84.00 423.00 Td (Notes, page 5) Tj ET
+BT /F1 12.0 Tf 84.00 406.00 Td (A wider page, page 6) Tj ET
+BT /F1 12.0 Tf 72.00 381.00 Td (Each line in that list is a link. Follow one and the viewer moves to its page. The same) Tj ET
+BT /F1 12.0 Tf 72.00 364.00 Td (chapters appear in the table of contents, which an app can show beside the pages.) Tj ET
+BT /F1 12.0 Tf 72.00 339.00 Td (More about Day is at daybrite.dev, and that address is a link as well.) Tj ET
+BT /F1 9 Tf 282.98 40.00 Td (Page 1 of 6) Tj ET
+endstream
+endobj
+15 0 obj
+<< /Type /Annot /Subtype /Link /Rect [84 471 172.06 484] /Border [0 0 0] /Dest [7 0 R /XYZ 0 792 0] >>
+endobj
+16 0 obj
+<< /Type /Annot /Subtype /Link /Rect [84 454 189.4 467] /Border [0 0 0] /Dest [8 0 R /XYZ 0 792 0] >>
+endobj
+17 0 obj
+<< /Type /Annot /Subtype /Link /Rect [84 437 180.05 450] /Border [0 0 0] /Dest [9 0 R /XYZ 0 792 0] >>
+endobj
+18 0 obj
+<< /Type /Annot /Subtype /Link /Rect [84 420 158.71 433] /Border [0 0 0] /Dest [10 0 R /XYZ 0 792 0] >>
+endobj
+19 0 obj
+<< /Type /Annot /Subtype /Link /Rect [84 403 197.4 416] /Border [0 0 0] /Dest [11 0 R /XYZ 0 792 0] >>
+endobj
+20 0 obj
+<< /Type /Annot /Subtype /Link /Rect [186.05 336 251.41 349] /Border [0 0 0] /A << /Type /Action /S /URI /URI (https://daybrite.dev) >> >>
+endobj
+21 0 obj
+<< /Length 1536 >>
+stream
+BT /F2 18 Tf 72.00 694.00 Td (Reading) Tj ET
+BT /F1 12.0 Tf 72.00 669.00 Td (A document can be read two ways. In a scrolling layout the pages form one long) Tj ET
+BT /F1 12.0 Tf 72.00 652.00 Td (column, and you move through them the way you move through a web page. In a paged) Tj ET
+BT /F1 12.0 Tf 72.00 635.00 Td (layout the viewer shows one page at a time, and moving on replaces it with the next.) Tj ET
+BT /F2 13 Tf 72.00 605.00 Td (Scrolling) Tj ET
+BT /F1 12.0 Tf 72.00 584.00 Td (Scrolling suits text you read from start to finish. The page number in the toolbar follows) Tj ET
+BT /F1 12.0 Tf 72.00 567.00 Td (along, and it counts a page as soon as most of the window shows it.) Tj ET
+BT /F2 13 Tf 72.00 537.00 Td (One page at a time) Tj ET
+BT /F1 12.0 Tf 72.00 516.00 Td (A paged layout suits slides, forms and anything designed as a sheet of paper. Use the) Tj ET
+BT /F1 12.0 Tf 72.00 499.00 Td (arrows in the toolbar, or swipe on a touch screen, to turn the page. A two-page layout) Tj ET
+BT /F1 12.0 Tf 72.00 482.00 Td (puts facing pages side by side, the way a printed book lies open.) Tj ET
+BT /F2 13 Tf 72.00 452.00 Td (Zoom) Tj ET
+BT /F1 12.0 Tf 72.00 431.00 Td (The viewer starts by fitting the width of the page to the window. Zoom in for small print) Tj ET
+BT /F1 12.0 Tf 72.00 414.00 Td (and out for an overview, or pinch on a trackpad or a touch screen. The pages are) Tj ET
+BT /F1 12.0 Tf 72.00 397.00 Td (redrawn at each size, so a magnified page stays sharp.) Tj ET
+BT /F1 9 Tf 282.98 40.00 Td (Page 2 of 6) Tj ET
+endstream
+endobj
+22 0 obj
+<< /Length 1415 >>
+stream
+BT /F2 18 Tf 72.00 694.00 Td (Finding text) Tj ET
+BT /F1 12.0 Tf 72.00 669.00 Td (Type a word into the search field and the viewer marks every place it appears, then) Tj ET
+BT /F1 12.0 Tf 72.00 652.00 Td (moves to the first one at or after the page you are on. The arrows beside the field step) Tj ET
+BT /F1 12.0 Tf 72.00 635.00 Td (from each match to the next, and the count tells you how many there are.) Tj ET
+BT /F1 12.0 Tf 72.00 610.00 Td (Search ignores the difference between capital and small letters. A search for lantern) Tj ET
+BT /F1 12.0 Tf 72.00 593.00 Td (finds Lantern at the start of a sentence as well as lantern in the middle of one, and it) Tj ET
+BT /F1 12.0 Tf 72.00 576.00 Td (would find LANTERN on a sign.) Tj ET
+BT /F1 12.0 Tf 72.00 551.00 Td (A few words to look for: the word lantern is on this page five times and on no other. The) Tj ET
+BT /F1 12.0 Tf 72.00 534.00 Td (word page is on every page. The word zeppelin is nowhere at all, apart from this) Tj ET
+BT /F1 12.0 Tf 72.00 517.00 Td (sentence, which makes it a good test of a search with one result.) Tj ET
+BT /F2 13 Tf 72.00 487.00 Td (Selecting) Tj ET
+BT /F1 12.0 Tf 72.00 466.00 Td (Drag across a line to select it, or double-click a word. The selected text can be copied,) Tj ET
+BT /F1 12.0 Tf 72.00 449.00 Td (and an app can read it to look a word up or to quote a passage.) Tj ET
+BT /F1 9 Tf 282.98 40.00 Td (Page 3 of 6) Tj ET
+endstream
+endobj
+23 0 obj
+<< /Length 1723 >>
+stream
+BT /F2 18 Tf 72.00 694.00 Td (Highlights) Tj ET
+BT /F1 12.0 Tf 72.00 669.00 Td (A highlight is what a felt marker does to paper. A document can carry the marks its) Tj ET
+BT /F1 12.0 Tf 72.00 652.00 Td (readers made in the app they reviewed it in, and the viewer draws each one where its) Tj ET
+BT /F1 12.0 Tf 72.00 635.00 Td (author put it.) Tj ET
+BT /F1 12.0 Tf 78.00 610.00 Td (-) Tj ET
+BT /F1 12.0 Tf 92.00 610.00 Td (A highlight lays a band of color over the text.) Tj ET
+BT /F1 12.0 Tf 78.00 589.00 Td (-) Tj ET
+BT /F1 12.0 Tf 92.00 589.00 Td (An underline draws a line beneath it.) Tj ET
+BT /F1 12.0 Tf 78.00 568.00 Td (-) Tj ET
+BT /F1 12.0 Tf 92.00 568.00 Td (A strikethrough draws a line through it, for words that should go.) Tj ET
+BT /F1 12.0 Tf 72.00 541.00 Td (The viewer shows these marks and lists them, each with its page and the words it) Tj ET
+BT /F1 12.0 Tf 72.00 524.00 Td (covers. It reads documents and does not change them, so it adds no marks of its own.) Tj ET
+BT /F1 12.0 Tf 72.00 499.00 Td (This sentence was highlighted when the document was written, so the list of highlights) Tj ET
+BT /F1 12.0 Tf 72.00 482.00 Td (and notes has an entry for it.) Tj ET
+BT /F1 12.0 Tf 72.00 457.00 Td (Each mark has its own color. Yellow is the usual choice for a highlight, and a second) Tj ET
+BT /F1 12.0 Tf 72.00 440.00 Td (color is useful for a second kind of remark.) Tj ET
+BT /F2 13 Tf 72.00 410.00 Td (Practice) Tj ET
+BT /F1 12.0 Tf 72.00 389.00 Td (The quick brown fox jumps over the lazy dog. Pack my box with five dozen liquor jugs.) Tj ET
+BT /F1 12.0 Tf 72.00 372.00 Td (How vexingly quick daft zebras jump. Sphinx of black quartz, judge my vow.) Tj ET
+BT /F1 9 Tf 282.98 40.00 Td (Page 4 of 6) Tj ET
+endstream
+endobj
+24 0 obj
+<< /Type /Annot /Subtype /Highlight /Rect [72 496 232.74 509] /QuadPoints [72 509 232.74 509 72 496 232.74 496] /C [1 0.84 0] /F 4 /AP << /N 12 0 R >> >>
+endobj
+25 0 obj
+<< /Length 1224 >>
+stream
+BT /F2 18 Tf 72.00 694.00 Td (Notes) Tj ET
+BT /F1 12.0 Tf 72.00 669.00 Td (A note is a remark pinned to a place on the page. It shows as a small icon, and the text) Tj ET
+BT /F1 12.0 Tf 72.00 652.00 Td (of the note is kept in the document with it. There is one beside this paragraph.) Tj ET
+BT /F1 12.0 Tf 72.00 627.00 Td (Notes and highlights are annotations: they sit on top of the page without changing it. An) Tj ET
+BT /F1 12.0 Tf 72.00 610.00 Td (app can list them and move to any one of them, and the page underneath is the same) Tj ET
+BT /F1 12.0 Tf 72.00 593.00 Td (as it was.) Tj ET
+BT /F2 13 Tf 72.00 563.00 Td (In the file) Tj ET
+BT /F1 12.0 Tf 72.00 542.00 Td (Annotations are part of the PDF file format. The app that makes one writes it into the) Tj ET
+BT /F1 12.0 Tf 72.00 525.00 Td (file, and any PDF reader shows it. That is how the highlight and the note in this guide) Tj ET
+BT /F1 12.0 Tf 72.00 508.00 Td (reached the viewer.) Tj ET
+BT /F1 12.0 Tf 72.00 483.00 Td (A list of annotations is a quick way around a long document: a reviewer's remarks, one) Tj ET
+BT /F1 12.0 Tf 72.00 466.00 Td (after another, each a tap away from the place it is about.) Tj ET
+BT /F1 9 Tf 282.98 40.00 Td (Page 5 of 6) Tj ET
+endstream
+endobj
+26 0 obj
+<< /Type /Annot /Subtype /Text /Rect [44 661 64 681] /C [1 0.84 0] /F 4 /Name /Comment /T (The Daybrite Project) /Contents (A note looks like this. Its text is kept in the document.) /AP << /N 13 0 R >> >>
+endobj
+27 0 obj
+<< /Length 587 >>
+stream
+BT /F2 18 Tf 72.00 334.00 Td (A wider page) Tj ET
+BT /F1 12.0 Tf 72.00 309.00 Td (Pages in one document need not be the same size. This one is wider than it is tall, the shape of a slide or a wide table. In) Tj ET
+BT /F1 12.0 Tf 72.00 292.00 Td (a scrolling layout it sits in the column with the others, and in a paged layout it is fitted to the window like any other page.) Tj ET
+BT /F1 12.0 Tf 72.00 267.00 Td (That is the end of the guide. Open a document of your own with the Open button in the toolbar and read it the same way.) Tj ET
+BT /F1 9 Tf 372.98 40.00 Td (Page 6 of 6) Tj ET
+endstream
+endobj
+28 0 obj
+<< /Type /Outlines /First 29 0 R /Last 41 0 R /Count 13 >>
+endobj
+29 0 obj
+<< /Title (A Short Guide) /Dest [6 0 R /XYZ 0 792 0] /Parent 28 0 R /Next 31 0 R /First 30 0 R /Last 30 0 R /Count 1 >>
+endobj
+30 0 obj
+<< /Title (In this guide) /Dest [6 0 R /XYZ 0 513 0] /Parent 29 0 R >>
+endobj
+31 0 obj
+<< /Title (Reading) /Dest [7 0 R /XYZ 0 712 0] /Parent 28 0 R /Prev 29 0 R /Next 35 0 R /First 32 0 R /Last 34 0 R /Count 3 >>
+endobj
+32 0 obj
+<< /Title (Scrolling) /Dest [7 0 R /XYZ 0 623 0] /Parent 31 0 R /Next 33 0 R >>
+endobj
+33 0 obj
+<< /Title (One page at a time) /Dest [7 0 R /XYZ 0 555 0] /Parent 31 0 R /Prev 32 0 R /Next 34 0 R >>
+endobj
+34 0 obj
+<< /Title (Zoom) /Dest [7 0 R /XYZ 0 470 0] /Parent 31 0 R /Prev 33 0 R >>
+endobj
+35 0 obj
+<< /Title (Finding text) /Dest [8 0 R /XYZ 0 712 0] /Parent 28 0 R /Prev 31 0 R /Next 37 0 R /First 36 0 R /Last 36 0 R /Count 1 >>
+endobj
+36 0 obj
+<< /Title (Selecting) /Dest [8 0 R /XYZ 0 505 0] /Parent 35 0 R >>
+endobj
+37 0 obj
+<< /Title (Highlights) /Dest [9 0 R /XYZ 0 712 0] /Parent 28 0 R /Prev 35 0 R /Next 39 0 R /First 38 0 R /Last 38 0 R /Count 1 >>
+endobj
+38 0 obj
+<< /Title (Practice) /Dest [9 0 R /XYZ 0 428 0] /Parent 37 0 R >>
+endobj
+39 0 obj
+<< /Title (Notes) /Dest [10 0 R /XYZ 0 712 0] /Parent 28 0 R /Prev 37 0 R /Next 41 0 R /First 40 0 R /Last 40 0 R /Count 1 >>
+endobj
+40 0 obj
+<< /Title (In the file) /Dest [10 0 R /XYZ 0 581 0] /Parent 39 0 R >>
+endobj
+41 0 obj
+<< /Title (A wider page) /Dest [11 0 R /XYZ 0 352 0] /Parent 28 0 R /Prev 39 0 R >>
+endobj
+42 0 obj
+<< /Type /Catalog /Pages 5 0 R /Outlines 28 0 R /PageMode /UseOutlines >>
+endobj
+43 0 obj
+<< /Title (A Short Guide) /Author (The Daybrite Project) /Creator (day-piece-pdf demo/tools/sample-pdf.py) /CreationDate (D:20261216000000Z) >>
+endobj
+xref
+0 44
+0000000000 65535 f 
+0000000015 00000 n 
+0000000112 00000 n 
+0000000214 00000 n 
+0000000319 00000 n 
+0000000371 00000 n 
+0000000460 00000 n 
+0000000659 00000 n 
+0000000806 00000 n 
+0000000953 00000 n 
+0000001117 00000 n 
+0000001282 00000 n 
+0000001430 00000 n 
+0000001629 00000 n 
+0000001849 00000 n 
+0000003534 00000 n 
+0000003653 00000 n 
+0000003771 00000 n 
+0000003890 00000 n 
+0000004010 00000 n 
+0000004129 00000 n 
+0000004284 00000 n 
+0000005873 00000 n 
+0000007341 00000 n 
+0000009117 00000 n 
+0000009287 00000 n 
+0000010564 00000 n 
+0000010786 00000 n 
+0000011425 00000 n 
+0000011500 00000 n 
+0000011636 00000 n 
+0000011723 00000 n 
+0000011866 00000 n 
+0000011962 00000 n 
+0000012080 00000 n 
+0000012171 00000 n 
+0000012319 00000 n 
+0000012402 00000 n 
+0000012548 00000 n 
+0000012630 00000 n 
+0000012772 00000 n 
+0000012858 00000 n 
+0000012958 00000 n 
+0000013048 00000 n 
+trailer
+<< /Size 44 /Root 42 0 R /Info 43 0 R /ID [<246f366c093c8d7f8727f2159e2306f6> <246f366c093c8d7f8727f2159e2306f6>] >>
+startxref
+13208
+%%EOF

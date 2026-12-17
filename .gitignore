@@ -1,0 +1,18 @@
+/target
+/demo/target
+/demo/build
+
+# No lock, here or in demo/. Every day crate resolves fresh on each CI run, and this repository's
+# job is to prove itself against the newest one: a committed lock would only pin staleness, or,
+# after `day patch --local`, record the paths of one developer's machine. An app that depends on
+# this crate commits its own lock.
+/Cargo.lock
+/demo/Cargo.lock
+
+# Machine-local: `day patch --local <checkout>` writes these to build against a day (or piece)
+# checkout instead of the published crates. CI has no such file.
+/.cargo/config.toml
+/demo/.cargo/config.toml
+
+# What the desktop leaves behind in any directory it shows.
+.DS_Store

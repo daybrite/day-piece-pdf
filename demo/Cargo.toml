@@ -1,0 +1,57 @@
+[package]
+name = "day-piece-pdf-demo"
+version.workspace = true
+edition = "2024"
+
+[features]
+# `mock` keeps bare cargo and rust-analyzer compiling; `day build` overrides it with
+# `--no-default-features --features <backend>` (https://daybrite.dev/docs/reference/project-structure).
+default = ["mock"]
+appkit = ["day/appkit"]
+gtk = ["day/gtk"]
+qt = ["day/qt"]
+uikit = ["day/uikit"]
+material = ["day/material"]
+winui = ["day/winui"]
+arkui = ["day/arkui"]
+dom = ["day/dom"]
+mock = ["day/mock"]
+
+# Cargo defaults to rlib; the mobile pipeline requests staticlib/cdylib via `cargo rustc`.
+[lib]
+# A constant lib name: staged artifacts and the `dayapp::` import never move on a package rename.
+name = "dayapp"
+
+[dependencies]
+day = { package = "day-app", version = "0.*" }
+day-piece-pdf = { version = "0.*", path = ".." }
+
+[build-dependencies]
+day-build = { version = "0.*" }
+
+# Lint policy: Clippy's default lints plus a short list that catches defects rather than style.
+# The project's CI treats every warning as an error (`cargo clippy --all-targets -- -D warnings`),
+# so a finding blocks the change that introduced it. Fix findings in the code; for a site where
+# the lint is wrong, use `#[expect(clippy::<lint>, reason = "…")]`. A stricter table, up to
+# Clippy's `pedantic` group, is the project's choice; keep these lines in it.
+[lints.clippy]
+# Debugging and placeholder macros do not ship.
+dbg_macro = "warn"
+todo = "warn"
+unimplemented = "warn"
+# Every `unsafe` block states why it is sound in a `// SAFETY:` comment.
+undocumented_unsafe_blocks = "warn"
+# `unwrap()` aborts the app with no explanation. Return the error, or use `expect("…")` with the
+# invariant that makes the failure impossible. Tests are exempt (clippy.toml).
+unwrap_used = "warn"
+
+# The viewer draws every pixel of a page in Rust, and an unoptimized build takes about fifty
+# times as long over a page as an optimized one. Debug builds optimize the app's dependencies,
+# so a page arrives in a debug build about as soon as it does in a release build.
+[profile.dev.package."*"]
+opt-level = 2
+
+[workspace]
+
+[workspace.package]
+version = "0.1.0"

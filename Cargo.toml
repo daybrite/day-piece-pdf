@@ -1,0 +1,64 @@
+[package]
+name = "day-piece-pdf"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"
+description = "A PDF viewer for Day apps, drawn with Hayro: pages, zoom, search, and text selection"
+repository = "https://github.com/daybrite/day-piece-pdf"
+license = "MPL-2.0"
+keywords = ["day", "pdf", "viewer", "hayro", "gui"]
+categories = ["gui"]
+
+# An external Day Piece (https://daybrite.dev/contributing/extending) with no native half. Hayro
+# (https://github.com/LaurenzV/hayro), a PDF renderer written in Rust, reads a document and
+# rasterizes its pages, and this crate draws the viewer around them on a Day canvas. The crate
+# carries no per-toolkit code, no `[features]` for backends, and no
+# `[package.metadata.day.piece]` `backends` entry: a document looks the same on every target,
+# because the same code draws it.
+#
+# Daybrite-owned dependencies accept every stable 0.x release. Apps retain a tested
+# dependency set with Cargo.lock; updating it may require source changes.
+
+[package.metadata.day]
+# Accept the pre-1.0 series; source compatibility between releases is not guaranteed.
+compat = "0.*"
+
+[dependencies]
+day-spec = "0.*"
+day-core = "0.*"
+day-pieces = "0.*"
+day-reactive = "0.*"
+# Where the viewer copies a selection to.
+day-part-clipboard = "0.*"
+# The PDF parser and rasterizer.
+hayro = "0.10"
+log = "0.4"
+
+[dev-dependencies]
+day-mock = "0.*"
+
+# Lint policy: Clippy's `pedantic` group. The project's CI treats every warning as an error
+# (`cargo clippy --all-targets -- -D warnings`), so a finding blocks the change that
+# introduced it. Fix findings in the code; for a site where the lint is wrong, use
+# `#[expect(clippy::<lint>, reason = "…")]`.
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+# Every `unsafe` block states why it is sound in a `// SAFETY:` comment.
+undocumented_unsafe_blocks = "warn"
+# UI code converts between float layout units and integer indices and pixel counts, and `as`
+# is the only operator for float-to-integer.
+cast_possible_truncation = "allow"
+cast_possible_wrap = "allow"
+cast_precision_loss = "allow"
+cast_sign_loss = "allow"
+# Function length and short or similar names are style limits a UI tree does not fit.
+many_single_char_names = "allow"
+similar_names = "allow"
+too_many_lines = "allow"
+# Option structs mirror native toolkit flags, which are booleans.
+fn_params_excessive_bools = "allow"
+struct_excessive_bools = "allow"
+# `use day::prelude::*` is how Day code imports the piece vocabulary.
+wildcard_imports = "allow"
+# Asks for `#[must_use]` on nearly every function that returns a value.
+must_use_candidate = "allow"

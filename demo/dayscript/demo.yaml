@@ -1,0 +1,127 @@
+# Copyright © The Daybrite Project
+# SPDX-License-Identifier: MPL-2.0
+
+# The demo's walkthrough (https://daybrite.dev/docs/how-to/dayscript) and the piece's on-device test:
+#
+#     day launch -t macos-appkit --script dayscript/demo.yaml
+#
+# The viewer's reports (state, page, selection, annotations) show in the status row under the
+# document, which is where the assertions read them. Nothing here names a place on a page, so
+# the run holds at any window size and on a phone; what the viewer does with a press, a drag or
+# a key at a known place is tested in `src/viewer.rs`.
+#
+# The viewer draws a page on another thread (on the web, between two turns of the event loop),
+# so a screenshot waits a moment for the image to arrive.
+flow:
+  - wait_for: { id: viewer }
+  - assert_text: { id: status_state, text: "A Short Guide.pdf" }
+  - assert_text: { id: status_page, text: "1 of 6" }
+  # The guide carries one highlight and one note.
+  - assert_text: { id: status_marks, text: "2 marks" }
+  - pause: { secs: 0.7 }
+  - screenshot: reader
+
+  # Turning pages, in each layout.
+  - toolbar: { item: tb_next }
+  - assert_text: { id: status_page, text: "2 of 6" }
+  - toolbar: { item: tb_layout, index: 1 }
+  - toolbar: { item: tb_next }
+  - assert_text: { id: status_page, text: "3 of 6" }
+  - pause: { secs: 0.7 }
+  - screenshot: paged
+  - toolbar: { item: tb_layout, index: 2 }
+  - pause: { secs: 0.7 }
+  - screenshot: two-pages
+  - toolbar: { item: tb_layout, index: 0 }
+
+  # The keyboard reaches the ends of the document, and its arrows turn pages.
+  - key: { id: viewer, key: End }
+  - assert_text: { id: status_page, text: "6 of 6" }
+  - key: { id: viewer, key: Home }
+  - assert_text: { id: status_page, text: "1 of 6" }
+  - key: { id: viewer, key: ArrowRight }
+  - assert_text: { id: status_page, text: "2 of 6" }
+
+  # Zoom: two steps in, a pinch, and back to the page's width.
+  - toolbar: { item: tb_zoom_in }
+  - toolbar: { item: tb_zoom_in }
+  - pause: { secs: 0.7 }
+  - screenshot: zoomed
+  - pinch: { id: viewer, scale: 0.5 }
+  - toolbar: { item: tb_zoom_fit }
+  - assert_text: { id: status_page, text: "2 of 6" }
+
+  # Finding text: five matches, all on the third page.
+  - toolbar: { item: tb_find, "on": true }
+  - input: { id: find_field, text: "lantern" }
+  - assert_text: { id: find_count, text: "1 of 5" }
+  - assert_text: { id: status_page, text: "3 of 6" }
+  - tap: { id: find_next }
+  - assert_text: { id: find_count, text: "2 of 5" }
+  - pause: { secs: 0.7 }
+  - screenshot: find
+
+  # The match becomes the selection.
+  - tap: { id: find_select }
+  - assert_text: { id: status_selection, text: "Lantern" }
+  - tap: { id: find_done }
+
+  # The side panel lists the table of contents, and a row goes to its page.
+  - toolbar: { item: tb_panel, "on": true }
+  - wait_for: { id: "outline_row:0" }
+  - pause: { secs: 0.7 }
+  - screenshot: contents
+  - tap: { id: "outline_row:10" }
+  - assert_text: { id: status_page, text: "5 of 6" }
+
+  # It lists the highlight and the note the guide carries too, and a row goes to its mark.
+  - select: { id: panel_tabs, index: 1 }
+  - wait_for: { id: "note_row:1" }
+  - pause: { secs: 0.7 }
+  - screenshot: notes
+  - tap: { id: "note_row:0" }
+  - assert_text: { id: status_page, text: "4 of 6" }
+  - toolbar: { item: tb_panel, "on": false }
+  - pause: { secs: 0.7 }
+  - screenshot: highlight
+
+  # A document from a file. The file is the guide in this repository, which the desktop targets
+  # can reach by its path; a phone and a browser tab cannot.
+  - dialog_mode: { mode: scripted, only_on: [appkit, gtk, qt, windows] }
+  - toolbar: { item: tb_open, only_on: [appkit, gtk, qt, windows] }
+  - respond: { path: "${project}/resource/assets/sample.pdf", only_on: [appkit, gtk, qt, windows] }
+  - assert_text: { id: status_state, text: "sample.pdf", only_on: [appkit, gtk, qt, windows] }
+  - assert_text: { id: status_page, text: "1 of 6", only_on: [appkit, gtk, qt, windows] }
+
+  # A protected document asks for its password, and goes on asking after a wrong one.
+  - menu: { id: menu_open_locked }
+  - assert_text: { id: status_state, text: "This document needs a password." }
+  # Nothing of the guide that was open stays in the status row.
+  - assert_text: { id: status_page, text: "" }
+  - assert_text: { id: status_marks, text: "" }
+  - pause: { secs: 0.7 }
+  - screenshot: locked
+  - input: { id: password_field, text: "night" }
+  - tap: { id: unlock }
+  - assert_text: { id: status_state, text: "This document needs a password." }
+  - input: { id: password_field, text: "day" }
+  - tap: { id: unlock }
+  - assert_text: { id: status_state, text: "A Short Guide (locked).pdf" }
+  - assert_text: { id: status_page, text: "1 of 6" }
+  - assert_text: { id: status_marks, text: "2 marks" }
+  - toolbar: { item: tb_next }
+  - assert_text: { id: status_page, text: "2 of 6" }
+
+  # Copying comes last, so the notice Android shows after a copy is in no screenshot.
+  # Edit ▸ Select All takes the text of the page in view, and the status row's button copies it.
+  - menu: { key: day_select_all }
+  - assert_text: { id: status_selection, text: "Reading A document can be read two ways. In a scrolling layo…" }
+  - tap: { id: copy_selection }
+  - assert_text: { id: status_message, text: "Copied 923 characters" }
+  # Edit ▸ Copy does the same from the menu.
+  - toolbar: { item: tb_previous }
+  - assert_text: { id: status_page, text: "1 of 6" }
+  - menu: { key: day_select_all }
+  - assert_text: { id: status_selection, text: "A Short Guide to the viewer you are reading this in This doc…" }
+  - menu: { key: day_copy }
+  - assert_text: { id: status_message, text: "Copied 891 characters" }
