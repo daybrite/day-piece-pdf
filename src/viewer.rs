@@ -982,6 +982,9 @@ struct State {
     links: BTreeMap<usize, Vec<Link>>,
     texts_asked: BTreeSet<usize>,
     selection: Option<Selection>,
+    /// The page Select All was asked for before its text arrived. The selection is made when
+    /// the text does, while that page is still the one in view.
+    select_all: Option<usize>,
     query: String,
     find: u64,
     searching: bool,
@@ -1023,6 +1026,7 @@ impl State {
             links: BTreeMap::new(),
             texts_asked: BTreeSet::new(),
             selection: None,
+            select_all: None,
             query: String::new(),
             find: 0,
             searching: false,
@@ -1063,6 +1067,7 @@ impl State {
         self.links.clear();
         self.texts_asked.clear();
         self.selection = None;
+        self.select_all = None;
         self.matches.clear();
         self.current_match = None;
         self.searching = false;
@@ -1118,6 +1123,8 @@ impl State {
                 out.report(Report::Page(now));
             }
         }
+        // A Select All waiting for a page's text is for that page alone.
+        self.select_all = self.select_all.filter(|page| *page == self.current);
         // The pages in view, and half a view either side so a scroll finds them drawn.
         let reach = Rect::new(
             offset.x,
@@ -1391,6 +1398,7 @@ impl State {
     }
 
     fn clear_selection(&mut self, out: &mut Out) {
+        self.select_all = None;
         if self.selection.take().is_some() {
             out.redraw = true;
             self.report_selection(out);
@@ -1408,6 +1416,7 @@ impl State {
 
     /// Select from one caret to another, over the pages whose text is at hand.
     fn select(&mut self, a: (usize, usize), b: (usize, usize)) {
+        self.select_all = None;
         let (from, to) = if a <= b { (a, b) } else { (b, a) };
         let mut rects = Vec::new();
         let mut text = String::new();
@@ -1438,6 +1447,23 @@ impl State {
             rects,
             text,
         });
+    }
+
+    /// Select all the text of a page, or wait for the text when the worker has yet to send it.
+    fn select_page(&mut self, page: usize, out: &mut Out) {
+        if let Some(length) = self.texts.get(&page).map(|text| text.chars.len()) {
+            self.select((page, 0), (page, length));
+            out.redraw = true;
+            self.report_selection(out);
+        } else if self.ready() {
+            self.select_all = Some(page);
+            if self.texts_asked.insert(page) {
+                out.jobs.push(Job::Text {
+                    serial: self.serial,
+                    page,
+                });
+            }
+        }
     }
 
     // ---- Search -------------------------------------------------------------------------
@@ -1770,16 +1796,10 @@ impl Viewer {
                     state.reveal(page, &bounds, view, out);
                 }
             }
-            Command::SelectAll => {
-                let page = state.current;
-                if let Some(length) = state.texts.get(&page).map(|text| text.chars.len()) {
-                    state.select((page, 0), (page, length));
-                    out.redraw = true;
-                    state.report_selection(out);
-                }
-            }
+            Command::SelectAll => state.select_page(state.current, out),
             Command::SelectMatch => {
                 if let Some(found) = state.current_match.and_then(|i| state.matches.get(i)) {
+                    state.select_all = None;
                     state.selection = Some(Selection {
                         from: (found.page, found.start),
                         to: (found.page, found.end),
@@ -1902,6 +1922,10 @@ impl Viewer {
             } if serial == state.serial => {
                 state.texts.insert(page, Rc::new(text));
                 state.links.insert(page, links);
+                // The Select All that came before this text.
+                if state.select_all == Some(page) {
+                    state.select_page(page, out);
+                }
             }
             Reply::Marks { serial, list } if serial == state.serial => {
                 state.marks.clone_from(&list);
@@ -2831,6 +2855,51 @@ mod tests {
         assert!(all.starts_with("A Short Guide"));
         assert!(all.contains("daybrite.dev"));
         reader.viewer.apply(&Command::ClearSelection);
+        flush_sync();
+        assert_eq!(reader.selection.get_untracked(), "");
+    }
+
+    /// Take a page's text back out of a viewer, as when the worker has yet to send it.
+    fn text_on_its_way(reader: &Reader, page: usize) -> Reply {
+        let mut state = reader.viewer.state.borrow_mut();
+        let text = state
+            .texts
+            .remove(&page)
+            .expect("the page's text has arrived");
+        Reply::Text {
+            serial: state.serial,
+            page,
+            text: Rc::unwrap_or_clone(text),
+            links: Vec::new(),
+        }
+    }
+
+    #[test]
+    fn select_all_waits_for_the_text_of_the_page() {
+        let reader = reader();
+        let text = text_on_its_way(&reader, 0);
+        reader.viewer.apply(&Command::SelectAll);
+        flush_sync();
+        assert_eq!(reader.selection.get_untracked(), "");
+        reader.viewer.receive(text);
+        flush_sync();
+        assert!(
+            reader
+                .selection
+                .get_untracked()
+                .starts_with("A Short Guide")
+        );
+    }
+
+    #[test]
+    fn a_page_turn_lets_go_of_a_select_all_that_is_waiting() {
+        let reader = reader();
+        let text = text_on_its_way(&reader, 0);
+        reader.viewer.apply(&Command::SelectAll);
+        reader.viewer.apply(&Command::GoTo(3));
+        flush_sync();
+        assert_eq!(reader.page.get_untracked(), 3);
+        reader.viewer.receive(text);
         flush_sync();
         assert_eq!(reader.selection.get_untracked(), "");
     }

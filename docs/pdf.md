@@ -10,7 +10,8 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 
 > **Status: shipped.** The demo's walkthrough passes on macos-appkit, ios-uikit,
 > android-material, windows-winui, linux-gtk, linux-qt, macos-gtk, macos-qt, and web-dom.
-> harmony-arkui builds and packages, and has yet to run on a device.
+> On harmony-arkui it has run on the emulator in the project's CI, and has yet to run on a
+> device.
 
 `pdf()` is a Day piece with no native half. [Hayro](https://github.com/LaurenzV/hayro), a PDF
 renderer written in Rust, reads a document and rasterizes its pages, and the piece draws the
@@ -87,7 +88,10 @@ viewer's worker.
   to stall scrolling. The UI thread keeps page sizes, page images, and the text and links of
   the pages in view, and asks the worker for the rest through a job queue. The worker answers
   through `day_reactive::on_main`. The UI thread drops the jobs a newer state made pointless,
-  such as a page that scrolled out of view or a search that was replaced.
+  such as a page that scrolled out of view or a search that was replaced. Select All can
+  arrive before the text of its page does, right after a page turn. The viewer keeps the
+  command and makes the selection when the text arrives, unless the reader has turned the page
+  or selected something else by then.
 - **One thread on the web.** There the viewer keeps the worker's state itself, and `pump`
   carries out one job each time the event loop comes around, so the page takes input between
   two page images. `day_core::frame::now_secs()` is the clock on every target, since the web
