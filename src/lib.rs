@@ -55,7 +55,8 @@ pub enum PdfSource {
     /// No document: the viewer is empty.
     #[default]
     None,
-    /// A file on disk, such as the path a file picker returned.
+    /// A file on disk, such as the path a file picker returned. On the web, where there is no
+    /// disk, a picker's path names the picked file's bytes, and the viewer reads those.
     Path(PathBuf),
     /// The document's bytes, such as a bundled asset or a download.
     Bytes(Arc<Vec<u8>>),

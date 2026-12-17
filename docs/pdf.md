@@ -71,6 +71,10 @@ viewer's worker.
 - **Coordinates.** A PDF measures from the bottom-left corner of a box that need not start at
   zero and may be rotated. Everything leaves this file in points from the page's top-left
   corner, y down, which is how the viewer lays pages out.
+- **Files.** A `PdfSource::Path` is read on the worker with `std::fs`. A browser has no file
+  system. There Day's file picker keeps the picked file's bytes and returns a path under
+  `/day-web/` that names them, and the piece reads that path with `FileUrl::read`, so an app
+  passes a picker's path to the viewer the same way on every target.
 - **Untrusted input.** Each call into Hayro runs under `catch_unwind`: a panic fails that one
   page and the worker goes on. A call that does not return stops the document's worker, and on
   the web the page. Hayro 0.10.0 does this on two files of its own test suite; both return at
@@ -137,6 +141,10 @@ viewer's worker.
 
 Dayscript gestures are injected into Day, so they show what the viewer does with a tap, a drag,
 or a pinch. The toolkit's gesture recognizers are exercised by a real pointer.
+
+The walkthrough opens a file through the picker on the desktop targets only. A scripted picker
+answers with a path on the machine that runs the script, which a phone and a browser tab cannot
+read. On the web a picked file is checked in a browser, with its own file picker.
 
 The sample documents are written by `demo/tools/sample-pdf.py`, which has no dependencies. Run
 it again after changing it, and update the tests and the walkthrough that count its pages,

@@ -16,7 +16,7 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::panic::{AssertUnwindSafe, catch_unwind};
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex, PoisonError};
 
 use day_spec::{Color, Rect, Size};
@@ -160,6 +160,19 @@ fn cjk_fonts(family: &CidFamily) -> &'static [(&'static str, u32)] {
     }
 }
 
+/// Read a file a [`PdfSource::Path`] names.
+#[cfg(not(all(target_family = "wasm", target_os = "unknown")))]
+fn read_file(path: &Path) -> std::io::Result<Vec<u8>> {
+    std::fs::read(path)
+}
+
+/// Read a file a [`PdfSource::Path`] names. A browser has no file system: the path a file
+/// picker returns there names bytes Day holds for the picked file, and `FileUrl` reads them.
+#[cfg(all(target_family = "wasm", target_os = "unknown"))]
+fn read_file(path: &Path) -> std::io::Result<Vec<u8>> {
+    day_pieces::FileUrl::new(path.to_string_lossy()).read()
+}
+
 /// An open document. It is created, used and dropped on the viewer's worker thread.
 pub(crate) struct Document {
     pdf: Pdf,
@@ -176,7 +189,7 @@ impl Document {
     pub(crate) fn open(source: &PdfSource, password: &str) -> Result<Document, OpenError> {
         let bytes = match source {
             PdfSource::None => return Err(OpenError::Failed(String::new())),
-            PdfSource::Path(path) => Arc::new(std::fs::read(path).map_err(|error| {
+            PdfSource::Path(path) => Arc::new(read_file(path).map_err(|error| {
                 OpenError::Failed(format!("The document could not be read: {error}"))
             })?),
             PdfSource::Bytes(bytes) => bytes.clone(),

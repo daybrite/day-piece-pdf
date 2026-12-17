@@ -85,8 +85,9 @@ a closure, and follows it afterwards.
 
 - **Documents.** `PdfSource::path(..)` opens a file and `PdfSource::bytes(..)` a document held
   in memory, such as a bundled asset or a download. `PdfSource::None` shows nothing. Setting
-  the source again replaces the document. A page in a browser has no files to read, so on the
-  web an app hands the viewer bytes.
+  the source again replaces the document. A page in a browser has no file system, so on the
+  web the one path that opens is a path Day's file picker returned, which names the picked
+  file's bytes. Anything else reaches the viewer there as bytes.
 - **State.** `.state(..)` reports `Empty`, `Loading`, `Ready`, `Locked`, or `Failed` with the
   reason, and `.page_count(..)` the number of pages. The count is 0 until a document is open,
   and a replaced document takes its outline, annotations, matches, and selection with it.
