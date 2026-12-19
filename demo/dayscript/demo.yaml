@@ -66,20 +66,22 @@ flow:
   - assert_text: { id: status_selection, text: "Lantern" }
   - tap: { id: find_done }
 
-  # The side panel lists the table of contents, and a row goes to its page.
+  # The side panel lists the table of contents in the platform's list, with the entry for the
+  # page in view selected, and picking a row goes to its page.
   - toolbar: { item: tb_panel, "on": true }
   - wait_for: { id: "outline_row:0" }
   - pause: { secs: 0.7 }
   - screenshot: contents
-  - tap: { id: "outline_row:10" }
+  - select: { id: contents, index: 10 }
   - assert_text: { id: status_page, text: "5 of 6" }
 
-  # It lists the highlight and the note the guide carries too, and a row goes to its mark.
+  # It lists the highlight and the note the guide carries too, and picking a row goes to its
+  # mark.
   - select: { id: panel_tabs, index: 1 }
   - wait_for: { id: "note_row:1" }
   - pause: { secs: 0.7 }
   - screenshot: notes
-  - tap: { id: "note_row:0" }
+  - select: { id: notes, index: 0 }
   - assert_text: { id: status_page, text: "4 of 6" }
   - toolbar: { item: tb_panel, "on": false }
   - pause: { secs: 0.7 }

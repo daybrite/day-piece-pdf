@@ -42,7 +42,10 @@ something to try on each page.
   The status row shows the selection beside a **Copy** button. **Edit ▸ Copy** and **Select
   All** act on the document too, with their usual keys.
 - The side panel lists the document's table of contents and the highlights and notes it
-  carries. A row moves the viewer to its place.
+  carries, each in the platform's own list. A row moves the viewer to its place. The table
+  of contents follows the page in view: the entry that page belongs to is the selected row,
+  and the list scrolls to keep it in sight. On iOS a list keeps no selected row, so the
+  entry is not marked there.
 - The status row shows the document's name, the page, the number of annotations, and the
   selected text.
 

@@ -9,6 +9,8 @@
 //!
 //! `PDF_DEMO_FILE` in the environment names a document to open in place of the guide.
 
+use std::ops::RangeInclusive;
+
 use day::prelude::*;
 use day_piece_pdf::{
     PdfAnnotation, PdfAnnotationKind, PdfController, PdfFind, PdfLayout, PdfMatches,
@@ -57,6 +59,12 @@ struct Reader {
     outline: Signal<Vec<PdfOutlineItem>>,
     panel: Signal<bool>,
     tab: Signal<Tab>,
+    /// The row of the table of contents the reader picked, kept while its page is shown.
+    picked: Signal<Option<usize>>,
+    /// A row of the table of contents to bring into view. The list takes it and clears it.
+    reveal: Signal<Option<usize>>,
+    /// The row of the notes list the reader picked last.
+    noted: Signal<Option<usize>>,
     /// What the last command did, for the status row.
     status: Signal<String>,
     viewer: PdfController,
@@ -82,6 +90,9 @@ impl Reader {
             outline: Signal::new(Vec::new()),
             panel: Signal::new(false),
             tab: Signal::new(Tab::Contents),
+            picked: Signal::new(None),
+            reveal: Signal::new(None),
+            noted: Signal::new(None),
             status: Signal::new(String::new()),
             viewer: PdfController::new(),
         }
@@ -107,6 +118,8 @@ impl Reader {
         self.typed_password.set(String::new());
         self.query.set(String::new());
         self.status.set(String::new());
+        self.picked.set(None);
+        self.noted.set(None);
         self.name.set(name);
         self.source.set(source);
     }
@@ -167,6 +180,78 @@ impl Reader {
         Some(text)
     }
 
+    /// The layout the toolbar's control names.
+    fn layout(self) -> PdfLayout {
+        LAYOUTS[self.layout.get().min(LAYOUTS.len() - 1)]
+    }
+
+    /// The pages shown with the page in view: that page, and with facing pages the one beside
+    /// it.
+    fn shown(self) -> RangeInclusive<usize> {
+        let (page, columns) = (self.page.get(), self.layout().columns());
+        let first = page - page % columns;
+        first..=first + columns - 1
+    }
+
+    /// A row of the table of contents was picked: go to its page. The row keeps the selection
+    /// while that page is shown, whichever other entries start on it.
+    fn pick(self, row: usize) {
+        let page = self
+            .outline
+            .with_untracked(|outline| outline.get(row).map(|item| item.page));
+        if let Some(page) = page {
+            self.picked.set(Some(row));
+            self.viewer.go_to(page);
+        }
+    }
+
+    /// The row of the table of contents to select: the one the reader picked, and otherwise
+    /// the entry the pages shown belong to.
+    fn contents_row(self) -> Option<usize> {
+        // All three are read before any of them decides, as in `page_label`.
+        let (picked, shown) = (self.picked.get(), self.shown());
+        self.outline.with(|outline| {
+            picked
+                .filter(|row| *row < outline.len())
+                .or_else(|| entry_for(outline, shown))
+        })
+    }
+
+    /// The pages shown changed, or the table of contents did, or the panel was shown. A pick
+    /// that belonged to another page is let go, and the list brings the row for the pages
+    /// shown into view.
+    fn follow_page(self) {
+        let shown = self.shown();
+        self.panel.track();
+        let kept = self.outline.with(|outline| {
+            self.picked.get_untracked().filter(|row| {
+                outline
+                    .get(*row)
+                    .is_some_and(|item| shown.contains(&item.page))
+            })
+        });
+        self.picked.set_if_changed(kept);
+        self.reveal_contents_row();
+    }
+
+    /// Ask the table of contents to bring its selected row into view.
+    fn reveal_contents_row(self) {
+        if let Some(row) = day::reactive::untrack(|| self.contents_row()) {
+            self.reveal.set(Some(row));
+        }
+    }
+
+    /// A row of the notes list was picked: bring its mark into view.
+    fn pick_note(self, row: usize) {
+        let mark = self
+            .annotations
+            .with_untracked(|marks| marks.get(row).map(|mark| mark.id));
+        if let Some(mark) = mark {
+            self.noted.set(Some(row));
+            self.viewer.reveal(mark);
+        }
+    }
+
     fn unlock(self) {
         self.password.set(self.typed_password.get_untracked());
     }
@@ -192,6 +277,8 @@ pub fn root() -> impl Piece {
         |_| {},
         move || reader.viewer.select_all(),
     );
+    // The table of contents follows the page in view.
+    Effect::new(move || reader.follow_page());
     // The reader is the one page of a navigation stack, which is what gives a phone its
     // navigation bar for the toolbar's items.
     let path = Signal::new(Vec::<String>::new());
@@ -200,6 +287,8 @@ pub fn root() -> impl Piece {
     inspector(reader.panel, stack, move || panel(reader))
         .width(300.0)
         .sheet_done(res::str::done())
+        // The panel's lists scroll their own rows.
+        .not_scrollable()
 }
 
 /// The menu bar.
@@ -335,7 +424,7 @@ fn viewer(r: Reader) -> impl Piece {
         .password(r.password)
         .page(r.page)
         .page_count(r.pages)
-        .layout(move || LAYOUTS[r.layout.get().min(LAYOUTS.len() - 1)])
+        .layout(move || r.layout())
         .zoom(r.zoom)
         .state(r.state)
         .selection(r.selection)
@@ -507,6 +596,22 @@ fn state_label(r: Reader) -> String {
     }
 }
 
+/// The entry of a table of contents the pages shown belong to: the first entry that starts on
+/// one of them, or, when none does, the last entry that starts before them.
+fn entry_for(outline: &[PdfOutlineItem], shown: RangeInclusive<usize>) -> Option<usize> {
+    outline
+        .iter()
+        .position(|item| shown.contains(&item.page))
+        .or_else(|| {
+            outline
+                .iter()
+                .enumerate()
+                .filter(|(_, item)| item.page < *shown.start())
+                .max_by_key(|(row, item)| (item.page, *row))
+                .map(|(row, _)| row)
+        })
+}
+
 /// The first `limit` characters of `text` on one line, with an ellipsis when it was cut.
 fn excerpt(text: &str, limit: usize) -> String {
     let line = text.split_whitespace().collect::<Vec<_>>().join(" ");
@@ -519,6 +624,7 @@ fn excerpt(text: &str, limit: usize) -> String {
 }
 
 /// The side panel: the table of contents, or the highlights and notes the document carries.
+/// Each is the platform's list.
 fn panel(r: Reader) -> impl Piece {
     column((
         picker(
@@ -529,71 +635,81 @@ fn panel(r: Reader) -> impl Piece {
             ],
         )
         .segmented()
-        .id(id!(panel_tabs)),
+        .id(id!(panel_tabs))
+        .padding(Space::M),
         when(move || r.tab.get() == Tab::Contents, move || contents(r)).otherwise(move || notes(r)),
     ))
-    .spacing(Space::M)
-    .padding(Space::M)
-}
-
-fn contents(r: Reader) -> impl Piece {
-    column((
-        when(
-            move || r.outline.get().is_empty(),
-            || {
-                label(res::str::no_contents())
-                    .secondary()
-                    .id(id!(no_contents))
-            },
-        ),
-        each(
-            items(
-                move || r.outline.get().into_iter().enumerate().collect::<Vec<_>>(),
-                |(index, _)| *index,
-            ),
-            move |entry: ItemSlot<(usize, PdfOutlineItem), usize>| {
-                row((
-                    label(move || entry.field(|(_, item)| item.title.clone()))
-                        .padding(move || {
-                            Insets::leading(entry.field(|(_, item)| item.depth as f64 * 14.0))
-                        })
-                        .grow(Dimension::Width),
-                    label(move || entry.field(|(_, item)| (item.page + 1).to_string())).secondary(),
-                ))
-                .padding(Insets::vertical(5.0))
-                .on_tap(move || r.viewer.go_to(entry.field(|(_, item)| item.page)))
-                .id_of(move || id!(outline_row, entry.key()))
-            },
-        ),
-    ))
     .spacing(0.0)
+    .grow(Dimension::Both)
 }
 
+/// The table of contents, with the entry for the page in view selected. Picking a row goes to
+/// its page, and turning the page moves the selection.
+fn contents(r: Reader) -> impl Piece {
+    let rows = list(
+        // A row's key is its place in the table of contents.
+        items(
+            move || r.outline.get().into_iter().enumerate().collect::<Vec<_>>(),
+            |(row, _)| *row,
+        ),
+        move |entry: ItemSlot<(usize, PdfOutlineItem), usize>| {
+            row((
+                label(move || entry.field(|(_, item)| item.title.clone()))
+                    .padding(move || {
+                        Insets::leading(entry.field(|(_, item)| item.depth as f64 * 14.0))
+                    })
+                    .grow(Dimension::Width),
+                label(move || entry.field(|(_, item)| (item.page + 1).to_string())).secondary(),
+            ))
+            .id_of(move || id!(outline_row, entry.key()))
+        },
+    )
+    .on_select(move |row| r.pick(row))
+    .selected_rows(move || r.contents_row().into_iter().collect())
+    .scroll_to_row(r.reveal)
+    .empty(|| {
+        label(res::str::no_contents())
+            .secondary()
+            .id(id!(no_contents))
+    })
+    .id(id!(contents))
+    .grow(Dimension::Both);
+    // A list opens on the entry for the page in view. It takes a row to show once it is built,
+    // so the request follows the build, and a row asked for while no list was there to take it
+    // is dropped first.
+    piece_fn(move |cx| {
+        r.reveal.set(None);
+        let node = rows.build(cx);
+        r.reveal_contents_row();
+        node
+    })
+}
+
+/// The highlights and notes. Picking a row brings its mark into view.
 fn notes(r: Reader) -> impl Piece {
-    column((
-        when(
-            move || r.annotations.get().is_empty(),
-            || label(res::str::no_notes()).secondary().id(id!(no_notes)),
+    list(
+        // A row's key is its place in the list.
+        items(
+            move || {
+                r.annotations
+                    .get()
+                    .into_iter()
+                    .enumerate()
+                    .collect::<Vec<_>>()
+            },
+            |(row, _)| *row,
         ),
-        each(
-            items(
-                move || {
-                    r.annotations
-                        .get()
-                        .into_iter()
-                        .enumerate()
-                        .collect::<Vec<_>>()
-                },
-                |(index, _)| *index,
-            ),
-            move |entry: ItemSlot<(usize, PdfAnnotation), usize>| note_row(r, entry),
-        ),
-    ))
-    .spacing(Space::S)
+        note_row,
+    )
+    .on_select(move |row| r.pick_note(row))
+    .selected_rows(move || r.noted.get().into_iter().collect())
+    .empty(|| label(res::str::no_notes()).secondary().id(id!(no_notes)))
+    .id(id!(notes))
+    .grow(Dimension::Both)
 }
 
-/// One annotation: its color, its kind and page, and its words. A tap brings it into view.
-fn note_row(r: Reader, entry: ItemSlot<(usize, PdfAnnotation), usize>) -> impl Piece {
+/// One annotation: its color, its kind and page, and its words.
+fn note_row(entry: ItemSlot<(usize, PdfAnnotation), usize>) -> impl Piece {
     row((
         rounded_rectangle(3.0)
             .fill(move || Paint::from(entry.field(|(_, mark)| mark.color)))
@@ -609,7 +725,6 @@ fn note_row(r: Reader, entry: ItemSlot<(usize, PdfAnnotation), usize>) -> impl P
         .grow(Dimension::Width),
     ))
     .spacing(Space::S)
-    .on_tap(move || r.viewer.reveal(entry.field(|(_, mark)| mark.id)))
     .id_of(move || id!(note_row, entry.key()))
 }
 
@@ -633,6 +748,50 @@ fn mark_heading(mark: &PdfAnnotation) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    fn entry(page: usize, depth: usize) -> PdfOutlineItem {
+        PdfOutlineItem {
+            title: String::new(),
+            page,
+            depth,
+        }
+    }
+
+    #[test]
+    fn a_page_belongs_to_the_first_entry_that_starts_on_it() {
+        let outline = [
+            entry(0, 0),
+            entry(1, 0),
+            entry(1, 1),
+            entry(1, 1),
+            entry(4, 0),
+        ];
+        assert_eq!(entry_for(&outline, 0..=0), Some(0));
+        assert_eq!(entry_for(&outline, 1..=1), Some(1));
+        assert_eq!(entry_for(&outline, 4..=4), Some(4));
+    }
+
+    #[test]
+    fn a_page_no_entry_starts_on_belongs_to_the_last_entry_before_it() {
+        let outline = [entry(1, 0), entry(1, 1), entry(1, 1), entry(4, 0)];
+        assert_eq!(entry_for(&outline, 2..=2), Some(2));
+        assert_eq!(entry_for(&outline, 3..=3), Some(2));
+        assert_eq!(entry_for(&outline, 9..=9), Some(3));
+        // Nothing starts on or before the first page.
+        assert_eq!(entry_for(&outline, 0..=0), None);
+        assert_eq!(entry_for(&[], 0..=0), None);
+    }
+
+    #[test]
+    fn facing_pages_belong_to_the_first_entry_that_starts_on_either() {
+        let outline = [entry(0, 0), entry(3, 0), entry(3, 1), entry(5, 0)];
+        // Nothing starts on the left page: the entry on the right one is in view.
+        assert_eq!(entry_for(&outline, 2..=3), Some(1));
+        assert_eq!(entry_for(&outline, 4..=5), Some(3));
+        // Nothing starts on either: the last entry before them.
+        assert_eq!(entry_for(&outline, 6..=7), Some(3));
+        assert_eq!(entry_for(&outline, 0..=1), Some(0));
+    }
 
     #[test]
     fn excerpt_keeps_short_text_and_cuts_long_text_on_one_line() {
