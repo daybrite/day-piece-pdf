@@ -356,7 +356,7 @@ fn menus(r: Reader) -> Vec<MenuEntry> {
 fn toolbar(r: Reader) -> Vec<ToolbarEntry> {
     vec![
         toolbar_button(id!(tb_open), res::str::open())
-            .icon(Symbol::Open)
+            .icon(crate::res::vectors::open__folder.symbol())
             .tooltip(res::str::open())
             .action(move || r.open_dialog()),
         toolbar_segmented(
@@ -370,35 +370,35 @@ fn toolbar(r: Reader) -> Vec<ToolbarEntry> {
         ),
         toolbar_separator(id!(tb_sep_pages)),
         toolbar_button(id!(tb_previous), res::str::previous_page())
-            .icon(Symbol::Up)
+            .icon(crate::res::vectors::chevron_up.symbol())
             .tooltip(res::str::previous_page())
             .enabled(move || r.page.get() > 0)
             .action(move || r.viewer.previous_page()),
         toolbar_label(id!(tb_page), move || page_label(r)),
         toolbar_button(id!(tb_next), res::str::next_page())
-            .icon(Symbol::Down)
+            .icon(crate::res::vectors::chevron_down.symbol())
             .tooltip(res::str::next_page())
             .enabled(move || r.page.get() + 1 < r.pages.get())
             .action(move || r.viewer.next_page()),
         toolbar_separator(id!(tb_sep_zoom)),
         toolbar_button(id!(tb_zoom_out), res::str::zoom_out())
-            .icon(Symbol::ZoomOut)
+            .icon(crate::res::vectors::minus_magnifyingglass.symbol())
             .tooltip(res::str::zoom_out())
             .action(move || r.viewer.zoom_out()),
         toolbar_button(id!(tb_zoom_fit), res::str::zoom_fit())
-            .icon(Symbol::ZoomReset)
+            .icon(crate::res::vectors::zoom__1_magnifyingglass.symbol())
             .tooltip(res::str::zoom_fit())
             .action(move || r.zoom.set(PdfZoom::FitWidth)),
         toolbar_button(id!(tb_zoom_in), res::str::zoom_in())
-            .icon(Symbol::ZoomIn)
+            .icon(crate::res::vectors::plus_magnifyingglass.symbol())
             .tooltip(res::str::zoom_in())
             .action(move || r.viewer.zoom_in()),
         toolbar_toggle(id!(tb_find), res::str::find(), r.finding)
-            .icon(Symbol::Search)
+            .icon(crate::res::vectors::magnifyingglass.symbol())
             .placement(ToolbarPlacement::Primary)
             .tooltip(res::str::find()),
         toolbar_toggle(id!(tb_panel), res::str::panel(), r.panel)
-            .icon(Symbol::Sidebar)
+            .icon(crate::res::vectors::sidebar_leading.symbol())
             .placement(ToolbarPlacement::Primary)
             .tooltip(res::str::panel()),
     ]
@@ -471,13 +471,13 @@ fn find_bar(r: Reader) -> impl Piece {
             .secondary()
             .id(id!(find_count)),
         button(res::str::find_previous())
-            .icon(Symbol::Back)
+            .icon(crate::res::vectors::chevron_backward.symbol())
             .icon_only()
             .enabled(move || r.matches.get().count > 0)
             .action(move || r.viewer.find_previous())
             .id(id!(find_previous)),
         button(res::str::find_next())
-            .icon(Symbol::Forward)
+            .icon(crate::res::vectors::chevron_forward.symbol())
             .icon_only()
             .enabled(move || r.matches.get().count > 0)
             .action(move || r.viewer.find_next())
@@ -570,7 +570,7 @@ fn status_row(r: Reader) -> impl Piece {
                 move || !r.selection.get().is_empty(),
                 move || {
                     button(res::str::copy())
-                        .icon(Symbol::Copy)
+                        .icon(crate::res::vectors::doc_on_doc.symbol())
                         .icon_only()
                         .plain()
                         .action(move || r.copy())
